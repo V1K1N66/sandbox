@@ -74,7 +74,7 @@ ${esc(x.source)}: ${esc(x.text)}</div>`).join("")}</details>`;
     return await scan(true,true);
   }
   function schedule(){if(scanQueued)return;scanQueued=true;clearTimeout(debounceTimer);debounceTimer=setTimeout(()=>{scanQueued=false;scan(true);},1000);}
-  scan();const observer=new MutationObserver(records=>{if(records.some(r=>r.type==="characterData" || r.type==="attributes" || ![...r.addedNodes,...r.removedNodes].every(n=>n.nodeType===1&&n.id==="mca-compatibility-assistant")))schedule();});
+  scan();const observer=new MutationObserver(records=>{if(records.some(r=>r.type==="characterData" || ![...r.addedNodes,...r.removedNodes].every(n=>n.nodeType===1&&n.id==="mca-compatibility-assistant")))schedule();});
   observer.observe(document.documentElement,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:["hidden","aria-hidden","aria-expanded"]});
   window.addEventListener("popstate",schedule);window.addEventListener("pageshow",schedule);
   setInterval(()=>{if(location.href!==lastUrl)schedule();},1000);

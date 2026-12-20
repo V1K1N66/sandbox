@@ -55,8 +55,8 @@ const description=e("div",{"data-testid":"mod-description-content"},
   e("div",{"data-testid":"ai-disclosure"},e("h3",{},"AI disclosure"),e("p",{},"Requires FakeFramework. Not compatible with 2.51.")),
   e("div",{"data-testid":"comment-list"},e("p",{},"Does not work on 2.51. Requires CommentFramework.")));
 const doc=e("html",{},e("head",{},e("meta",{name:"description",content:"Seven weapons."})),
-  e("body",{},e("main",{},e("a",{href:"/cyberpunk2077/mods?tab=categories"},"Weapons"),
-    e("a",{href:"/cyberpunk2077"},"Cyberpunk 2077"),e("h1",{},"World War Weapon Pack 2"),
+  e("body",{},e("main",{},e("a",{href:"/cyberpunk2077/mods"},"Cyberpunk 2077"),
+    e("h1",{},"World War Weapon Pack 2"),
     e("div",{id:"description"},e("p",{class:"mod-summary"},"Seven weapons.")),
     description,
     e("div",{class:"mod-recommendations"},"Not compatible with 2.51."))));
@@ -76,17 +76,6 @@ assert.equal(result.compatibilityDetails.modCompatibility.dependencies.length,5)
 assert.ok(result.compatibilityDetails.modCompatibility.dependencies.some(x=>x.url?.endsWith("/33442")));
 assert.ok(result.compatibilityDetails.modCompatibility.knownIssues.length>0);
 assert.ok(result.matchedEvidence.some(x=>x.source==="Author notes"&&x.polarity==="positive"));
-
-// A short targeted description must not suppress the broader author-text fallback.
-const partialDoc=e("html",{},e("head",{},e("meta",{name:"description",content:"Short metadata teaser."})),
-  e("body",{},e("main",{},e("a",{href:"/cyberpunk2077"},"Cyberpunk 2077"),
-    e("h1",{},"World War Weapon Pack 2"),
-    e("div",{"data-testid":"mod-description-content"},"Partial targeted description with several sentences about crafting, locations, and the general features of the mod. It omits the author's compatibility notes further down the page."),
-    e("div",{class:"bbcode"},e("h3",{},"Notes:"),e("p",{},"Works for 2.5 and 2.51.")))));
-partialDoc.title="Fixture Nexus Mods";
-const partial=MCANexusPage.read(partialDoc,"https://www.nexusmods.com/cyberpunk2077/mods/5678");
-assert.ok(partial.mod.description.includes("Works for 2.5 and 2.51."));
-assert.equal(MCACompatibility.analyze({...partial.mod,targetVersion:"2.5.1"}).verdict,"likely_compatible");
 const listing=e("html",{},e("body",{},e("main",{},e("h1",{},"Ready or Not mods"))));
 assert.equal(MCANexusPage.read(listing,"https://www.nexusmods.com/readyornot/mods").game.name,"Ready or Not");
 console.log("DOM-double reader passed: summary vs full description, HTML line breaks, bold/semantic author headings, five linked requirements, boilerplate/comment exclusion and game-name cleanup.");

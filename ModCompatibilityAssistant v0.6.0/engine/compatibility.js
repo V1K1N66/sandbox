@@ -2,20 +2,14 @@
   "use strict";
   const VERSION_PATTERN = /\b(?:v(?:ersion)?\s*)?(\d{1,4}(?:\.\d{1,4}){1,5}(?:[-+._]?[a-z][a-z0-9]*)?)\b/gi;
   const POSITIVE = [
-    /\bcompatible\s+(?:with|on|for|under|in)\b/i, /\bsupports?\b/i, /\bworks?\s+(?:with|on|for|under)\b/i,
-    /\bsupported\s+(?:(?:on|with|for|under|in)\s+)?(?:the\s+)?(?:game\s+)?(?:version\s*)?v?\d/i,
-    /\bv?\d{1,4}(?:\.\d{1,4}){1,5}\s+(?:(?:is|was|now)\s+)?(?:fully\s+)?(?:supported|compatible)\b/i,
-    /\btested\s+(?:on|with|for|against)\b/i, /\bupdated\s+for\b/i, /\bmade\s+for\b/i,
+    /\bcompatible\s+with\b/i, /\bsupports?\b/i, /\bworks?\s+(?:with|on|for|under)\b/i,
+    /\btested\s+(?:on|with|for)\b/i, /\bupdated\s+for\b/i, /\bmade\s+for\b/i,
     /\bworking\s+(?:on|with|for)\b/i, /\bconfirmed\s+(?:for|working)\b/i,
     /\bfully\s+functional\s+(?:on|with|under)\b/i, /\bno\s+issues\s+(?:on|with|under)\b/i,
     /\b(?:patch(?:ed)?|updated)\s+to\s+(?:support|work\s+with)\b/i
   ];
   const NEGATIVE = [
-    /\bnot\s+compatible\s+with\b/i, /\bincompatible\s+with\b/i,
-    /\bnot\s+(?:fully\s+)?supported\s+(?:(?:on|with|for|under|in)\s+)?(?:the\s+)?(?:game\s+)?(?:version\s*)?v?\d/i,
-    /\bv?\d{1,4}(?:\.\d{1,4}){1,5}\s+(?:(?:is|was|now)\s+)?not\s+(?:fully\s+)?(?:supported|compatible)\b/i,
-    /\b(?:does\s+not|doesn[’\x27]t|will\s+not|won[’\x27]t)\s+support\b/i,
-    /\b(?:does\s+not|doesn[’\x27]t|will\s+not|won[’\x27]t)\s+work\s+(?:with|on|for)\b/i,
+    /\bnot\s+compatible\s+with\b/i, /\bincompatible\s+with\b/i, /\b(?:does\s+not|doesn[’\x27]t|will\s+not|won[’\x27]t)\s+work\s+(?:with|on|for)\b/i,
     /\bwon['’]?t\s+work\s+with\b/i, /\bno\s+longer\s+works?\s+(?:with|on|for)\b/i,
     /\bbroken\s+(?:by|on|with)\b/i, /\bunsupported\s+(?:on|for|with)\b/i,
     /\bnot\s+working\s+(?:on|with)\b/i, /\bcauses?\s+(?:crashes|issues)\s+(?:on|with)\b/i
@@ -58,9 +52,7 @@
     // Explicit support/patch language is useful even in a file description.
     if (/\b(?:game|patch|update|build|hotfix|release)\s+(?:version\s*)?v?\d/i.test(sentence) ||
         /\bv?\d+(?:\.\d+)+\s+(?:game\s+)?(?:update|patch|release)\b/i.test(sentence) ||
-        /\b(?:supported|unsupported|compatible|incompatible)\s+(?:(?:on|with|for|under|in)\s+)?(?:the\s+)?(?:game\s+)?(?:version\s*)?v?\d/i.test(sentence) ||
-        /\bv?\d{1,4}(?:\.\d{1,4}){1,5}\s+(?:(?:is|was|now)\s+)?(?:not\s+)?(?:fully\s+)?(?:supported|compatible|unsupported|incompatible)\b/i.test(sentence) ||
-        /\b(?:works?|working|compatible|supported|tested|updated|supports?)\s+(?:(?:with|on|for|under|to|against)\s+)?(?:the\s+)?(?:latest\s+)?(?:[\w'’-]+\s+){0,2}v?\d/i.test(sentence)) return "game_version_candidate";
+        /\b(?:works?|working|compatible|tested|updated|supports?)\s+(?:(?:with|on|for|under|to)\s+)?(?:the\s+)?(?:latest\s+)?(?:[\w'’-]+\s+){0,2}v?\d/i.test(sentence)) return "game_version_candidate";
     if (/^File/i.test(source)) return "file_version";
     if (/Mod title/i.test(source)) return "mod_version";
     return "unknown_version";

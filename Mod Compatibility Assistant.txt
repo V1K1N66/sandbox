@@ -1,0 +1,197 @@
+Mod Compatibility Assistant — Project History
+1. Original goal
+- Create a standalone Microsoft Edge and Google Chrome extension for Nexus Mods.
+- Automatically determine whether a mod is compatible with a selected game version.
+- Work universally across Nexus Mods games rather than being designed around one specific game.
+- Reduce the chances of installing outdated mods that cause crashes or compatibility problems.
+- Keep the interface simple and easy to understand.
+- Make the Nexus Mods API key optional.
+2. Game identification and profiles
+We implemented:
+- Automatic detection of the game being browsed on Nexus Mods.
+- An Add this game button.
+- Multiple saved game profiles.
+- Automatic and manual game profile creation.
+- Nexus domain identification.
+- Steam, GOG, Epic and other platform selections.
+- Individual compatibility settings for each game.
+- Tracked mod history for each game.
+- Locally saved settings that survive browser restarts.
+3. Automatic game version discovery
+We developed a system intended to automatically retrieve:
+- Steam App ID.
+- Latest public Steam build number.
+- Latest public game version number.
+- Latest game update date.
+- Steam branch update information.
+- Developer patch notes.
+- Named game updates and expansions.
+- Last metadata refresh date.
+Information sources
+- Steam Store Search
+- Steam News API
+- Steam Store announcements
+- SteamCMD metadata service
+- Optional Nexus Mods API
+We also included reference links to:
+- SteamDB
+- Steam Index
+- Steam News
+- Steam build details
+SteamDB and Steam Index were reference links rather than direct automatic data sources.
+4. Compatibility target
+- Automatically follow the latest detected game version.
+- Allow the user to manually select an older version.
+- Automatically update the compatibility target when the game updates.
+- Preserve manually selected targets.
+- Distinguish Steam build numbers from actual game version numbers.
+- Keep previously discovered version information when a reliable replacement cannot be found.
+- Flag potentially outdated version information.
+5. Game Update Keywords
+Originally called Named Update Aliases, this feature was designed to recognize different names for the same game update.
+
+Examples:
+Game	Possible keywords
+Ready or Not	1.6, 1.6.1, The Fifth Gate, Fifth Gate, TFG
+Cyberpunk 2077	2.51, 2.5.1, Patch 2.51
+Skyrim	Anniversary Edition, AE, runtime versions
+Fallout 4	Next-Gen Update, NG
+Witcher 3	Next-Gen, 4.04
+We implemented:
+- Automatic keyword detection from developer announcements.
+- Manual keyword entry.
+- Suggested abbreviations.
+- Keywords associated with specific games and update versions.
+- Prevention of outdated keywords carrying over to unrelated game updates.
+6. Nexus Mods page scanning
+We attempted to extract information from:
+- Mod titles
+- Mod summaries
+- Full descriptions
+- Requirements
+- Author notes
+- Changelogs
+- Installation instructions
+- File names
+- File descriptions
+- Permissions and credits
+- Known bugs
+- Version metadata
+We intentionally excluded:
+- AI Disclosure
+- Unrelated comments
+- Recommended mods
+- Website navigation
+- Nexus boilerplate text
+7. Compatibility analysis engine
+We developed a context-aware system to distinguish:
+- Game versions
+- Mod versions
+- File versions
+- Framework versions
+- Named updates
+- Explicit compatibility statements
+- Explicit incompatibility statements
+- Uncertain compatibility statements
+It was designed to recognize phrases such as:
+- Works with
+- Works on
+- Compatible with
+- Updated for
+- Tested on
+- Supports
+- Not compatible with
+- No longer works
+- Requires
+- Not tested
+Compatibility results
+Result	Meaning
+🟢 Likely compatible	Author-provided evidence supports compatibility.
+🟡 Unverified	Insufficient or ambiguous evidence.
+🔴 Potentially incompatible	Evidence suggests incompatibility.
+⚪ Check failed	The extension could not complete its analysis.
+We deliberately avoided treating missing information as proof that a mod was incompatible.
+8. Advanced version recognition
+We attempted to account for:
+- Different version formatting.
+- Missing version prefixes.
+- Zero-padded version numbers.
+- Possible author typos.
+- Officially related patch versions.
+- Update names instead of version numbers.
+- Mods supporting multiple game versions.
+- Separate downloadable files for older versions.
+- False mismatch warnings caused by mod version numbers.
+For example, Cyberpunk's 2.51 and 2.5.1 could be recognized as possible equivalent spellings, without automatically treating every similar version number as interchangeable.
+9. Mod-to-mod compatibility
+We separated game-version compatibility from mod-to-mod compatibility.
+
+The extension attempted to detect:
+- Required dependencies.
+- Optional dependencies.
+- Recommended frameworks.
+- Conflicting mods.
+- Multiplayer requirements.
+- Co-op features.
+- Installation order.
+- Load order instructions.
+- Optional file restrictions.
+- Known bugs.
+- Untested features.
+This was particularly useful in theory for heavily modded games such as Cyberpunk and Skyrim.
+10. User interface improvements
+We simplified the original interface throughout development:
+- Compact game profiles.
+- Latest game version displayed beside the game name.
+- Game update dates.
+- Tracked mod counts.
+- Expandable Edit Game Settings.
+- Expandable Advanced Version Information.
+- Expandable tracked mod history.
+- Automatic/manual compatibility target indicator.
+- Refresh Steam button.
+- Minimize and close controls for the on-page compatibility panel.
+- Recheck Mod button.
+- Compatibility confidence levels.
+- Source-labelled compatibility evidence.
+We removed the installed-version section because the compatibility target already served much of that purpose.
+11. Diagnostics and troubleshooting
+In v0.6.0, we added:
+- Scan details showing which page sections were successfully captured.
+- Character counts for extracted text.
+- Captured text previews.
+- Missing-description detection.
+- Automatic reanalysis when compatibility settings changed.
+- Improved matching between the popup result and the currently viewed mod.
+- Tests designed to prevent duplicate evidence and unnecessary rechecks.
+Development milestones
+Version	Main development focus
+0.2.x–0.3.x	Initial extension structure and prototypes
+0.5.0	Complete extension foundation and reusable Steam discovery
+0.5.2–0.5.4	Automatic version tracking and expanded compatibility detection
+0.5.6	Context-aware detection, keywords and compatibility details
+0.5.7	Intermediate release with limited testing
+0.5.8	Simplified interface and improved evidence classification
+0.5.9	Steam patch-note discovery and automatic compatibility targets
+0.6.0	Expanded description scanning, dependency detection and diagnostics
+v0.6.0 was the last completed release. A further identity fix was started but not finished or packaged.
+What ultimately didn't work reliably
+These were the main unresolved problems:
+- Nexus game names were occasionally misidentified as category names, such as Weapons or New.
+- Steam App ID searches sometimes returned unrelated games.
+- Steam metadata did not consistently provide human-readable game versions.
+- Nexus page layouts and dynamically loaded content made complete description extraction unreliable.
+- Compatibility statements visible to the user were sometimes missed by the extension.
+- Some author formatting prevented dependencies from being recognized.
+- Automated development tests passed, but they did not adequately reproduce the live Nexus Mods website.
+If we ever start over
+I would approach development differently.
+1. Game Identification Engine — reliably identify every Nexus game before implementing anything else.
+2. Game Version Engine — independently retrieve App IDs, builds, release dates and game versions.
+3. Page Extraction Engine — demonstrate that the extension can capture the complete author description on real Nexus pages.
+4. Compatibility Analysis Engine — analyze the extracted information.
+5. Dependency Detection Engine — identify requirements, conflicts and installation instructions.
+6. User Interface — build the finished interface only after the underlying engines are proven reliable.
+Most importantly, I would require successful live-browser testing at each stage before moving on. We spent too much time improving the analyzer and interface before establishing that the information being supplied to them was consistently correct.
+
+The original idea is still worthwhile. If you revisit it, this project history gives us a substantial list of requirements and lessons learned, rather than having to start completely from scratch.

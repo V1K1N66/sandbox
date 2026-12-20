@@ -133,8 +133,8 @@
       if(label)diag.push({source:label,chars:value.length,status:value?"captured":"not captured",method:value?(found.sort((a,b)=>b.value.length-a.value.length)[0]?.selector||""):"",preview:value.slice(0,220)});
       return value;
     };
-    const links=query(doc,'a[href]').filter(a=>{try{const u=new URL(a.href||a.getAttribute("href"),url);return u.origin===url.origin&&[`/${domain}`,`/games/${domain}`,`/${domain}/mods`,`/games/${domain}/mods`].includes(u.pathname.replace(/\/$/,""));}catch{return false;}});
-    const breadcrumb=links.map(x=>clean(x.textContent)).filter(x=>x&&!/^(?:mods|home|games|all mods|browse mods)$/i.test(x)).sort((a,b)=>a.length-b.length)[0];
+    const links=query(doc,'a[href]').filter(a=>{try{const u=new URL(a.href||a.getAttribute("href"),url);return u.origin===url.origin&&[`/${domain}`,`/games/${domain}`].includes(u.pathname.replace(/\/$/,""));}catch{return false;}});
+    const breadcrumb=links.map(x=>clean(x.textContent)).filter(x=>x&&!/^(?:mods|home|games|all mods|browse mods)$/i.test(x)).sort((a,b)=>b.length-a.length)[0];
     const gameName=pick(null,['[data-testid="game-title"]','.game-header h1'],300,{single:true})||breadcrumb||(!modId?pick(null,['main h1','h1'],300,{single:true}):"")||domain.replace(/[-_]/g," ");
     const game={domain,name:globalThis.MCAGameIdentity.cleanName(gameName)||domain,url:urlString,detectedAt:new Date().toISOString()};
     if(!modId)return {type:"NEXUS_PAGE_DETECTED",game};
@@ -143,13 +143,14 @@
     if(!summary){summary=clean(doc.querySelector('meta[name="description"]')?.content).slice(0,4000);if(summary)Object.assign(diag.at(-1),{status:"captured",chars:summary.length,method:"Page metadata",preview:summary.slice(0,220)});}
     let description=pick("Description",descriptionSelectors,60000,{description:true,heading:/^(?:mod description|description|about this mod)$/i});
     const descriptionRow=diag.at(-1);
-    // Broader BBCode/prose fallback only on the main description view, and
-    // only if a targeted selector did not identify substantive author text.
+    // Compare the broader fallback on the main description view even when a
+    // targeted selector found text; it may have matched only a teaser or partial block.
     const tab=(url.searchParams.get("tab")||"description").toLowerCase();
-    if((!description||description===summary)&&/^(?:description|desc)$/.test(tab)){
+    if(/^(?:description|desc)$/.test(tab)){
       const fallback=candidates(doc,['main .bbcode','#main .bbcode','[role="main"] .bbcode','main [class*="bbcode" i]','main article .prose','#main article .prose'],60000,true);
-      const value=mergeText(fallback.map(x=>x.value),60000);
-      if(value.length>description.length){description=value;Object.assign(descriptionRow,{status:"captured",chars:value.length,method:"Author text fallback",preview:value.slice(0,220)});}
+      const fallbackText=mergeText(fallback.map(x=>x.value),60000);
+      const combined=mergeText([description,fallbackText],60000);
+      if(combined.length>description.length){description=combined;Object.assign(descriptionRow,{status:"captured",chars:combined.length,method:"Targeted + author text fallback",preview:combined.slice(0,220)});}
     }
     if(description&&summary&&description===summary)descriptionRow.status="summary only";
     const inside=splitAuthorSections(description);

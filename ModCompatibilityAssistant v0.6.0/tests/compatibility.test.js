@@ -44,6 +44,16 @@ const explicitNegative = analyze({
 });
 assert.equal(explicitNegative.verdict, 'potentially_incompatible');
 
+// Common author wording missed by the prior forward-only compatibility patterns.
+const versionThenSupported = analyze({ description: 'v1.6.1 supported.', targetVersion: '1.6.1' });
+assert.equal(versionThenSupported.verdict, 'likely_compatible');
+const supportedOnVersion = analyze({ description: 'Supported on game version 1.6.1.', targetVersion: '1.6.1' });
+assert.equal(supportedOnVersion.verdict, 'likely_compatible');
+const versionNotSupported = analyze({ description: 'v1.6.1 is not supported.', targetVersion: '1.6.1' });
+assert.equal(versionNotSupported.verdict, 'potentially_incompatible');
+const supportDenied = analyze({ description: 'Does not support game version 1.6.1.', targetVersion: '1.6.1' });
+assert.equal(supportDenied.verdict, 'potentially_incompatible');
+
 const lowTrustTitle = analyze({ title: 'Compatible with The Fifth Gate', targetVersion: '1.6', updateAliases: aliases });
 assert.equal(lowTrustTitle.verdict, 'unverified');
 

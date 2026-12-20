@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "Mod Compatibility Assistant",
+  "version": "0.6.1",
+  "description": "Universal Nexus game compatibility analysis with context-aware version detection and mod requirement evidence.",
+  "permissions": [
+    "storage",
+    "tabs",
+    "activeTab",
+    "alarms"
+  ],
+  "host_permissions": [
+    "https://www.nexusmods.com/*",
+    "https://api.nexusmods.com/*",
+    "https://store.steampowered.com/*",
+    "https://api.steamcmd.net/*",
+    "https://api.steampowered.com/*"
+  ],
+  "background": {
+    "service_worker": "background/service-worker.js"
+  },
+  "action": {
+    "default_title": "Mod Compatibility Assistant",
+    "default_popup": "popup/popup.html"
+  },
+  "options_page": "options/options.html",
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.nexusmods.com/*"
+      ],
+      "js": [
+        "engine/compatibility.js",
+        "engine/game-identity.js",
+        "engine/nexus-page.js",
+        "content/nexus-detector.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

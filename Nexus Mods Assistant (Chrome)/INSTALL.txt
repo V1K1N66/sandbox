@@ -1,0 +1,33 @@
+Nexus Mods Assistant 3.7.0 for Chrome, Edge and other Chromium browsers
+
+READ THIS FIRST: this is not an installer.
+
+Chrome blocks extension installs from outside the Web Store. No file in any format gets
+around that, including .crx and .exe. Anything telling you otherwise is out of date.
+
+
+THE EASY WAY, and the one you probably want
+
+  Install from the Chrome Web Store. You get automatic updates and no warnings:
+  https://chromewebstore.google.com/detail/hflkcljgifgjdlpgibmldlpkpjhjdddf
+
+
+THE MANUAL WAY, using the files in this archive
+
+  1. Unzip this archive to somewhere permanent. If you delete or move the folder later,
+     the extension stops working.
+  2. Open chrome://extensions
+  3. Turn on Developer mode, top right.
+  4. Click Load unpacked.
+  5. Select the folder you unzipped, the one containing manifest.json.
+
+  Two things to expect if you do it this way: it will not update itself, and Chrome will
+  ask you about developer mode extensions every time it starts.
+
+
+WHAT THIS EXTENSION DOES
+
+  It reads what mod authors wrote about game versions and puts a compatibility verdict on
+  each mod tile as you browse Nexus Mods, along with what that verdict was based on.
+
+Alkeari. This is an independent project and is not an official Nexus Mods product.

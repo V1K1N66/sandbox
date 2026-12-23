@@ -30,7 +30,8 @@ Live Nexus game identification
 - Live verification remains required for games outside the tested Cyberpunk 2077 and Ready or Not cases.
 
 Compatibility evidence
-- CyberBane - Underworld Overhaul (35847) now returns Likely compatible / high for target 2.51 because its description lists 2.51, 2.5 and 2.31 as supported game versions.
+- [CyberBane - Underworld Overhaul (35847)](https://www.nexusmods.com/cyberpunk2077/mods/35847) now returns Likely compatible / high for target 2.51 because its description lists 2.51, 2.5 and 2.31 as supported game versions.
+- Live profile behavior: the first CyberBane check returned "No profile" for the mod until a Cyberpunk 2077 game profile was added. After the profile existed, the extension scanned the mod and returned Likely compatible / high; this confirms that profile setup is a prerequisite, not Nexus mod authentication or download rejection.
 - E3 Open Police Station (21152) now returns Likely compatible / high for the direct Author notes statement "Update for 2.51".
 - Load Begone (8144) remains Unverified / low because its captured text shows dependencies and installation instructions but no explicit support/conflict statement for 2.51.
 - Ad System Overhaul (41617) now returns Likely compatible / medium. Its requirements and Known issues evidence support 2.51, while dependency versions and numerical noise are separated.

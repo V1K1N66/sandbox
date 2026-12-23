@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mod Compatibility Assistant</title><link rel="stylesheet" href="popup.css"></head>
+<body>
+<header><div class="brand">Mod Compatibility Assistant</div><div class="sub">Game profiles · version tracking · mod evidence</div></header>
+<section class="panel" id="currentModPanel"><div class="section-heading"><h2>Current mod page</h2><span id="currentModStatus" class="pill">No result yet</span></div><div id="currentModTitle" class="muted">Open an individual Nexus Mods page to check it.</div><div id="currentModVerdict" class="verdict">—</div><div id="currentModReason" class="muted"></div><div id="currentModMeta" class="muted"></div><div id="currentModEvidence" class="evidence hidden"></div><button id="recheckMod" class="small" disabled>Recheck Mod</button><div id="recheckStatus" class="muted" role="status"></div><details id="scanDetails" class="hidden"><summary>Scan details</summary><div id="scanRows"></div></details></section>
+<section class="panel"><h2>Currently browsing</h2><div id="detectedGame" class="muted">Open a Nexus Mods game or mod page.</div><button id="addDetected" class="primary" disabled>Add this game</button></section>
+<section class="panel"><div class="section-heading"><h2>Game Profiles</h2><button id="toggleAdd" class="small">Add manually</button></div><div id="profiles" class="profile-list"></div><div id="addForm" class="form hidden"><label>Game name<input id="gameName" placeholder="Ready or Not"></label><label>Nexus domain<input id="gameDomain" placeholder="readyornot"></label><label>Platform<select id="platform"><option>Steam</option><option>GOG</option><option>Epic</option><option>Other</option></select></label><label>Steam App ID (optional)<input id="steamAppId" inputmode="numeric" placeholder="Enter if known"></label><label>Compatibility target version (optional)<input id="compatibilityTarget" placeholder="Version to check mods against"></label><button id="createProfile" class="primary">Create profile</button></div></section>
+<div id="editorParking" hidden><div id="selectedActions">
+<details id="selectedEditor"><summary>Edit Game Settings</summary>
+<label>Latest public game version<input id="editLatestGameVersion" placeholder="Unknown — enter a version if known"></label>
+<div class="muted" id="latestVersionInfo"></div><button class="small hidden" id="useDetectedVersion" type="button">Use auto-detected version</button>
+<div class="field-heading"><label for="editTargetVersion">Compatibility target</label><span id="targetModeBadge" class="mode-badge">Automatic</span></div>
+<div class="target-control"><input id="editTargetVersion" placeholder="Latest (version unknown)" title="Edit to set a manual target. Clear or use Automatic to follow the latest public version."><button class="small hidden" id="resetTarget" type="button" title="Follow the latest public version">Use latest</button></div>
+<label>Game Update Keywords (one per line)<textarea id="editUpdateAliases" rows="4" placeholder="The Fifth Gate&#10;TFG"></textarea></label>
+<div class="muted" id="keywordInfo"></div><div class="keyword-suggestions hidden" id="keywordSuggestions"><span class="muted" id="keywordSuggestionsText"></span><button class="small" id="addKeywordSuggestions" type="button">Add</button></div><label id="keywordReviewRow" class="hidden"><input type="checkbox" id="keywordReview"> Add keywords saved for previous target</label><div id="savedKeywordsInfo" class="muted hidden"></div>
+<label>Latest game update date<input id="editUpdateDate" type="date"></label>
+
+<details id="advancedVersion"><summary>Advanced Version Information</summary>
+<label>Steam App ID<input id="editAppId" inputmode="numeric" placeholder="Steam App ID"></label>
+<div class="info-row"><span>Latest public Steam build</span><b id="latestSteamBuild">Unknown</b></div>
+<div class="info-row"><span>Last Steam build check</span><span id="lastSteamCheck">Not checked</span></div>
+<div class="info-row"><span>Branch updated</span><span id="branchUpdated">Unknown</span></div>
+<div class="muted" id="steamStatus"></div><div id="steamCandidates" class="hidden"><label>Possible Steam matches<select id="steamCandidate"><option value="">Choose a match</option></select></label><button class="small" id="applySteamCandidate" type="button">Use selected App ID</button></div>
+<div id="releaseDetails" class="release-details hidden"><div id="releaseTitle"></div><div class="muted" id="releaseMatch"></div><div class="muted" id="releaseChecked"></div></div>
+<div id="versionSourceLinks" class="source-links"><a id="steamNewsLink" target="_blank" rel="noopener noreferrer">Steam news</a><a id="steamDBLink" target="_blank" rel="noopener noreferrer">SteamDB patches</a><a id="steamBuildLink" target="_blank" rel="noopener noreferrer">Build details</a><a href="https://steamidx.com/" target="_blank" rel="noopener noreferrer">Steam Index</a></div>
+
+</details>
+<div class="actions"><button id="saveProfile" class="primary">Save changes</button><button id="refreshSteam">Refresh Steam</button></div><div id="refreshResult" class="muted" role="status"></div>
+</details>
+<details id="trackedMods"><summary>View tracked mods</summary><div id="profileMods" class="mod-list"></div></details>
+</div></div>
+<footer><a href="../options/options.html" target="_blank">Settings &amp; help</a><span>v0.6.3</span></footer><script src="popup.js"></script>
+</body></html>

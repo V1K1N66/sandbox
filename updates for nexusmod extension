@@ -1,1 +1,23 @@
+Project handoff: ModCompatibilityAssistant v0.6.3
+What we changed
+We chose to improve ModCompatibilityAssistant rather than migrate its features into Nexus Mods Assistant. MCA was the more modular project and had an existing test suite; the Nexus extension was heavily bundled and had no local tests in the inspected files.
 
+A separate ModCompatibilityAssistant v0.6.3/ release was made from v0.6.2. The main changes are in the compatibility analyzer, Nexus description parser, release metadata, documentation, and regression tests:
+
+Open-ended version claims such as “supports patch 2.31 and newer” can apply to a target at or above the stated floor, but only with support/conflict evidence. Mentions alone, below-floor targets, and explicit exceptions don’t establish a verdict.
+Multiplayer player/loadout requirements are no longer also reported as mod dependencies. “Everyone” by itself doesn’t imply multiplayer, though explicit group requirements are recognized.
+“Shout outs” no longer leak into Requirements, and “Try my other mods” lists under Known issues aren’t treated as bugs.
+Old Changelog versions no longer trigger current-target mismatch warnings.
+An unrelated game or mod version in a title—such as an Ada Wong outfit’s V1.6—doesn’t establish support for the selected game version; the explanation now says why.
+Issues we were running into
+The first new test run exposed two regressions: an MP5/P90 multiplayer requirement was also classified as a dependency, and “Shout outs” plus its text were included in Requirements. Those were fixed and covered by tests. Another range test initially stayed Unverified because “Add support for…” wasn’t being recognized as a support cue; that was corrected too.
+
+The broader regression context included historical changelog numbers mistaken for current mismatches, DLC/title mentions mistaken for compatibility, and sentences about other mods being attributed to the mod being analyzed. These are still heuristic text detections—not independent compatibility verification.
+
+Validation and remaining limitation
+All eight Node test suites passed, along with JavaScript syntax, manifest, popup-ID, whitespace, and ZIP integrity checks. The live browser fixture wasn’t run because Playwright wasn’t installed; live Edge/Nexus/Steam verification remains outstanding.
+
+Where the files are
+The v0.6.3 source and ZIP were committed and pushed as commit 255b82e on arena/902cbb5e-sandbox; the branch is now marked merged. Arena’s workspace path (/home/user/sandbox) is remote, not a folder on your PC.
+
+I can write this summary here, but I can’t add a note file to the now-merged branch. If you want it saved in the repository, click Continue beside the PR status if available; otherwise start a new coding session.

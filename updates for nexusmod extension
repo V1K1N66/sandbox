@@ -21,3 +21,37 @@ Where the files are
 The v0.6.3 source and ZIP were committed and pushed as commit 255b82e on arena/902cbb5e-sandbox; the branch is now marked merged. Arena’s workspace path (/home/user/sandbox) is remote, not a folder on your PC.
 
 I can write this summary here, but I can’t add a note file to the now-merged branch. If you want it saved in the repository, click Continue beside the PR status if available; otherwise start a new coding session.
+
+Changes and live verification - 2026-12-22
+Live Nexus game identification
+- Added support for legacy mod-page section#section.modpage[data-game-id] numeric game IDs.
+- Verified Cyberpunk 2077 live mod pages consistently expose domain cyberpunk2077, display name Cyberpunk 2077, and numeric Nexus game ID 3333.
+- Game name and numeric ID are now retained separately in the parsed game object.
+- Live verification remains required for games outside the tested Cyberpunk 2077 and Ready or Not cases.
+
+Compatibility evidence
+- CyberBane - Underworld Overhaul (35847) now returns Likely compatible / high for target 2.51 because its description lists 2.51, 2.5 and 2.31 as supported game versions.
+- E3 Open Police Station (21152) now returns Likely compatible / high for the direct Author notes statement "Update for 2.51".
+- Load Begone (8144) remains Unverified / low because its captured text shows dependencies and installation instructions but no explicit support/conflict statement for 2.51.
+- Ad System Overhaul (41617) now returns Likely compatible / medium. Its requirements and Known issues evidence support 2.51, while dependency versions and numerical noise are separated.
+- FPS values, percentages, aspect ratios, and resolution-like numbers are excluded from game-version evidence.
+- RED4ext, ArchiveXL, CET, Window Utils, and similarly named dependency versions are classified separately as dependency/file/mod versions when context permits.
+- “For game versions ...”, “Update for ...”, “covers ...”, open-ended ranges, named-overhaul, and alternate-download phrases receive universal context-aware handling.
+
+Nexus API timestamp fix
+- Fixed “Nexus API metadata unavailable: Invalid time value”.
+- Nexus API timestamps now accept ISO strings, Unix seconds, Unix milliseconds, and numeric strings.
+- The popup and on-page panel format invalid/unknown dates as “date unavailable” instead of throwing Invalid time value.
+- Live testing showed Nexus API metadata dates rendered correctly after the fix.
+
+Copy and export
+- Added “Copy report” and “Export .txt” actions to the popup.
+- Added the same Copy and Export actions to the Nexus on-page panel.
+- Reports include verdict, confidence, target, profile/game, reason, evidence, version references, mod-to-mod details, scan details, URL, and check time.
+- Added mock-DOM/export regression coverage and verified it in Node tests.
+
+Validation
+- All eight JavaScript test suites pass in both synchronized v0.6.3 source folders.
+- JavaScript syntax checks pass.
+- Live browser panels have confirmed positive and Unverified behavior for multiple Cyberpunk 2077 and Ready or Not pages.
+- Playwright/live-browser automation remains incomplete; live Edge verification is still required across additional games.
